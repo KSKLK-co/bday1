@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Happy Birthday!</title>
+  <style>
+    :root{
+      --bg: #e3c7a1;     /* dark beige */
+      --ink: #4a1f1f;    /* deep maroon for text */
+      --accent: #8B0000; /* old dark maroon */
+      --card: #fff6e6;   /* soft cream */
+    }
+    body{
+      margin:0; padding:60px; font-family: "Georgia", serif;
+      background-color: var(--bg); color: var(--ink);
+      text-align:center; 
+      overflow-y: auto; /* enable scrolling */
+    }
+    h1{
+      color: var(--accent);
+      font-size: 2.6rem;
+      margin-bottom: 25px;
+      text-shadow: 2px 2px 0 var(--bg);
+    }
+    .msg, #gift{
+      display:none;
+      max-width: 750px;
+      margin: 22px auto;
+      padding: 20px 28px;
+      background: rgba(255,255,255,0.7);
+      border-radius: 12px;
+      line-height: 1.6;
+      font-size: 1.05rem;
+      text-align: left;
+      box-shadow: 3px 3px 0 var(--accent);
+    }
+    .msg p{ margin: 14px 0; }
+    .btn{
+      margin:12px; padding: 12px 24px;
+      background: var(--accent); color: var(--bg);
+      border: none; border-radius: 6px;
+      font-size: 1rem; cursor: pointer;
+      box-shadow: 3px 3px 0 var(--ink);
+      font-family: monospace;
+    }
+    #gift{
+      width: 340px;
+      color: var(--accent); font-weight: 700;
+      font-size: 1.2rem;
+    }
+    .cloud{
+      display:inline-block; margin-left:10px; padding:8px 14px;
+      background:#fff; color: var(--accent);
+      font-size:0.9rem; font-weight:bold;
+      border:3px solid var(--accent);
+      border-radius: 8px;
+      box-shadow: 3px 3px 0 var(--accent);
+      font-family: monospace;
+    }
+    .heart{
+      position:absolute; color: var(--accent); opacity:.55;
+      font-size:50px; animation: floatAround 15s linear infinite;
+    }
+    @keyframes floatAround{
+      0%{ transform: translate(0,0) rotate(0deg); }
+      25%{ transform: translate(40vw, -20vh) rotate(45deg); }
+      50%{ transform: translate(-20vw, -50vh) rotate(-45deg); }
+      75%{ transform: translate(30vw, -70vh) rotate(20deg); }
+      100%{ transform: translate(-10vw, -100vh) rotate(-20deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Happyyy Birthday, Manushiii!!!</h1>
+
+  <!-- Letter Toggle -->
+  <button class="btn" onclick="toggleSection('letter')">Read Your Letter</button>
+  <div id="letter" class="msg">
+    <p>Okay so first of all… Haha, you're OLD! Just kidding, you still have the spirit of a kid (just with a few more creaks in the joints now lol).</p>
+    <p>Now ik this wouldn’t be THE BEST birthday wish you'll get today but I hope this makes the mark cs I really tried to make something
+    fancier than this, but alas… this is what I ended up with. So make do with it, okay? Because honestly, no matter how much effort or
+    time I put into this little card or idk what to call it, it will never come close to matching what our friendship means to me.
+    I mean yeah sure it's had its issues but let's be honest — our friendship? It’s not that common, it doesn’t happen to everyone,
+    and it definitely is a big deal.</p>
+    <p>We don’t know how long this is gonna last. We don’t even know if we’re gonna be friends ten years from now. But I’m telling you,
+    I am never gonna forget what we have rn. Fr Fr.</p>
+    <p>You’ve been a huge part of my not so bollywood like “college life” (though I like this version better), my laughs, and even my dumbest
+    moments (you know the ones). And for all of that — I wouldn’t trade this bond for anything.</p>
+    <p>So here’s to <em>you</em>: well what more can I say except the cliches… may your year be full of laughter, love, cake (lots of cake),
+    and those small magical moments that make life so good. Thanks for being my friend and for putting up with me all this time.</p>
+    <p><strong>Happy Birthday, oldie!</strong> Today’s your day so… have at it!</p>
+  </div>
+
+  <!-- Gift Toggle -->
+  <button class="btn" onclick="toggleSection('gift')">Your Gift</button>
+  <div id="gift">A lifelong subscription to<br><span style="font-size:1.35rem;">OUR FRIENDSHIP!!</span></div>
+
+  <!-- Music button + playful cloud -->
+  <div style="margin-top:18px;">
+    <button class="btn" onclick="toggleMusic()">Play / Pause Song</button>
+    <span class="cloud">maybe this will make it better</span>
+  </div>
+
+  <!-- Local song file -->
+  <audio id="bgm" src="TR.mp3.mp3" loop></audio>
+
+  <script>
+    // Floating hearts
+    for(let i=0;i<20;i++){
+      const h=document.createElement('div');
+      h.className='heart'; h.textContent='♥';
+      h.style.left = Math.random()*100 + 'vw';
+      h.style.top = Math.random()*100 + 'vh';
+      h.style.fontSize = (30 + Math.random()*40) + 'px';
+      h.style.animationDuration = (8 + Math.random()*10) + 's';
+      document.body.appendChild(h);
+    }
+    // Toggle sections
+    function toggleSection(id){
+      const el=document.getElementById(id);
+      el.style.display = (el.style.display==='block') ? 'none':'block';
+    }
+    // Music toggle
+    function toggleMusic(){
+      const a=document.getElementById('bgm');
+      if (a.paused) {
+        a.play().catch(err => console.log("Play blocked:", err));
+      } else {
+        a.pause();
+      }
+    }
+  </script>
+
+</body>
+</html>
